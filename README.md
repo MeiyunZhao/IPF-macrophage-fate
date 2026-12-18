@@ -2,7 +2,7 @@
 
 Analysis code for:
 
-**Divergent fates of monocyte-derived macrophages after lung injury: a CHI3L1⁺CHIT1⁺ macrophage state links bleomycin injury to progression and mortality in idiopathic pulmonary fibrosis**
+**Divergent fates of monocyte-derived macrophages after lung injury: a CHI3L1⁺CHIT1⁺ macrophage state links bleomycin injury to severity and mortality in idiopathic pulmonary fibrosis**
 
 Meiyun Zhao, Yizhe He, Xiaowu Tan, Xu Wu (corresponding author: wx1048946906@126.com)
 
