@@ -5,7 +5,7 @@
 suppressPackageStartupMessages({
   library(Seurat); library(dplyr); library(tidyr); library(ggplot2); library(patchwork)
 })
-# Run from the project root (folder containing data/ and results/)
+setwd("D:/lung_fibrosis_project")
 
 # ---- A. 找已有的 marker 文件（下一课做补充表要用）----
 cat("\n=== 候选 marker 文件 ===\n")
@@ -62,8 +62,11 @@ pD <- ggplot(dD, aes(dataset, value, fill = dataset)) +
 
 # ---- C. 拼图并保存 ----
 fS1 <- (pA / pB / pC / pD) + plot_annotation(tag_levels = "A")
-for (ext in c("pdf", "png")) ggsave(paste0("results/FigS1_integration_QC.", ext), fS1,
-                                    width = 180, height = 220, units = "mm", dpi = 300)
+# PDF 用 cairo_pdf：能正确显示 "≥"，并嵌入字体（JTM 要求）；宽度 170 mm = JTM 通栏
+ggsave("results/FigS1_integration_QC.pdf", fS1,
+       width = 170, height = 220, units = "mm", device = cairo_pdf)
+ggsave("results/FigS1_integration_QC.png", fS1,
+       width = 170, height = 220, units = "mm", dpi = 300)
 
 cat("\n总体 GSE135893 比例：", round(ov, 3), "\n")
 cat("各 cluster 的 GSE135893 比例：\n")

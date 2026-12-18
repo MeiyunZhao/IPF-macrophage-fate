@@ -8,7 +8,7 @@ suppressPackageStartupMessages({
   library(dplyr); library(tidyr); library(ggplot2); library(patchwork)
   library(ggrepel); library(survival); library(pROC)
 })
-# Run from the project root (folder containing data/ and results/)
+setwd("D:/lung_fibrosis_project")
 bv <- readRDS("data/bulk_validation.rds")
 base <- theme_classic(base_size = 7.5)
 pal2 <- c(Control = "#9E9E9E", IPF = "#C0392B")
@@ -25,7 +25,7 @@ lab_coh <- c(GSE47460_GPL14550 = "GSE47460\n(GPL14550), lung", GSE47460_GPL6480 
 auc_tab <- dg %>% group_by(cohort) %>% summarise(
   nI = sum(grp == "IPF"), nC = sum(grp == "Control"),
   auc = as.numeric(auc(roc(grp, score, levels = c("Control", "IPF"), direction = "<", quiet = TRUE))),
-  p = wilcox.test(score[grp == "IPF"], score[grp == "Control"], exact = FALSE)$p.value,
+  p = wilcox.test(score[grp == "IPF"], score[grp == "Control"])$p.value,
   y = max(score), .groups = "drop")
 print(auc_tab %>% mutate(auc = round(auc, 3), p = signif(p, 2)))
 dg$cohort <- factor(dg$cohort, levels = names(lab_coh)); auc_tab$cohort <- factor(auc_tab$cohort, levels = names(lab_coh))
@@ -139,7 +139,8 @@ cat(sprintf("log-rank P = %.2g；fate HR = %.2f (%.2f-%.2f)\n", p_lrf, hf[1, 1],
 gl <- sort(unique(fb$grp))
 fcols <- setNames(c("#3B6EA5", "#C0392B")[seq_along(gl)], gl)
 fcols <- setNames(ifelse(grepl("^Alveolar", gl), "#3B6EA5", "#C0392B"), gl)
-pF <- km_plot(fb, "grp", fcols, sprintf("Fate balance (C4 - C0)\nlog-rank P = %.1e", p_lrf))
+pF <- km_plot(fb, "grp", fcols, sprintf("Fate balance (C4 - C0)\nlog-rank P = %.1e", p_lrf)) +
+  theme(legend.position = c(0.75, 0.62))   # 图例移到右侧空白处，不压住曲线
 
 ## ---------- G：MR 火山图 ----------
 mr <- read.csv("results/MR/MR_proteome_cisPQTL_IPF.csv")
@@ -174,7 +175,7 @@ pH <- ggplot(hk, aes(OR, protein)) +
 fig8 <- pA / (pB | pC) / (pD | pE) / (pF | pG | pH) +
   plot_layout(heights = c(0.9, 1.1, 0.8, 1)) +
   plot_annotation(tag_levels = "A") & theme(plot.tag = element_text(face = "bold", size = 11))
-w <- 180 / 25.4; h <- 235 / 25.4
+w <- 170 / 25.4; h <- 222 / 25.4   # JTM 通栏宽 170 mm，高度不超过 225 mm
 ggsave("results/Fig8.pdf",  fig8, width = w, height = h)
 ggsave("results/Fig8.png",  fig8, width = w, height = h, dpi = 300)
 ggsave("results/Fig8.tiff", fig8, width = w, height = h, dpi = 300, compression = "lzw")
